@@ -1,0 +1,58 @@
+# GitHub C# .editorconfig 範本 (適用於 5 人團隊)
+root = true
+
+[*]
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+charset = utf-8
+
+[*.cs]
+#### 核心命名規範 ####
+
+# 1. 區域變數 (Local Variables) -> 小駝峰 (lowerCamelCase)
+dotnet_naming_rule.locals_should_be_camel_case.severity = warning
+dotnet_naming_rule.locals_should_be_camel_case.symbols = locals
+dotnet_naming_rule.locals_should_be_camel_case.style = camel_case_style
+
+dotnet_naming_symbols.locals.applicable_kinds = local
+dotnet_naming_style.camel_case_style.capitalization = camel_case
+
+# 2. 私有欄位 (Private Fields) -> 底線 + 小駝峰 (_lowerCamelCase)
+dotnet_naming_rule.private_fields_should_have_underscore.severity = warning
+dotnet_naming_rule.private_fields_should_have_underscore.symbols = private_fields
+dotnet_naming_rule.private_fields_should_have_underscore.style = underscore_camel_case_style
+
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+dotnet_naming_style.underscore_camel_case_style.capitalization = camel_case
+dotnet_naming_style.underscore_camel_case_style.required_prefix = _
+
+# 3. 方法、類別、屬性 (Methods, Classes, Properties) -> 大駝峰 (PascalCase)
+dotnet_naming_rule.members_should_be_pascal_case.severity = warning
+dotnet_naming_rule.members_should_be_pascal_case.symbols = members
+dotnet_naming_rule.members_should_be_pascal_case.style = pascal_case_style
+
+dotnet_naming_symbols.members.applicable_kinds = class, struct, enum, property, method, event
+dotnet_naming_style.pascal_case_style.capitalization = pascal_case
+
+# 4. 介面 (Interfaces) -> I + 大駝峰 (IPascalCase)
+dotnet_naming_rule.interface_should_start_with_i.severity = warning
+dotnet_naming_rule.interface_should_start_with_i.symbols = interfaces
+dotnet_naming_rule.interface_should_start_with_i.style = i_pascal_case_style
+
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+dotnet_naming_style.i_pascal_case_style.capitalization = pascal_case
+dotnet_naming_style.i_pascal_case_style.required_prefix = I
+
+#### 代碼風格規範 (Linter 功能) ####
+
+# 強制要求使用 var (或不使用，依團隊喜好，此處設為建議)
+dotnet_style_qualification_for_field = false:suggestion
+dotnet_style_qualification_for_property = false:suggestion
+dotnet_style_qualification_for_method = false:suggestion
+
+# 括號與空白規範
+csharp_preserve_static_keyword_with_readonly = true:suggestion
+csharp_style_expression_bodied_methods = true:suggestion
